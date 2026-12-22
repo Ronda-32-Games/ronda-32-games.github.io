@@ -1,0 +1,8 @@
+{
+  "name": "ronda32-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ronda 32 home: one page with every game, used as the bot's Main Mini App.",
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.js" }
+}
