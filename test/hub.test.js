@@ -23,11 +23,11 @@ test('channel comes from startapp first, then ?from=, cleaned', () => {
   assert.ok(`hub-${cleanTag('a'.repeat(90))}`.length <= 32, 'servers keep 32 characters');
 });
 
-test('the page lists the five games once, each with an existing image', () => {
+test('the page lists the six games once, each with an existing image', () => {
   const cards = [...html.matchAll(/data-app="([^"]+)" data-page="([^"]+)"/g)].map(m => `${m[1]} ${m[2]}`);
-  assert.deepEqual(cards.sort(), ['floerush floe-rush', 'orbithop orbit-hop', 'skyfest sky-fest', 'slicestack slice-stack', 'sum32 sum32']);
+  assert.deepEqual(cards.sort(), ['floerush floe-rush', 'lick lick', 'orbithop orbit-hop', 'skyfest sky-fest', 'slicestack slice-stack', 'sum32 sum32']);
   const imgs = [...html.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(imgs.length, 5);
+  assert.equal(imgs.length, 6);
   for (const i of imgs) assert.ok(existsSync(new URL(`../site/${i}`, import.meta.url)), i);
 });
 
